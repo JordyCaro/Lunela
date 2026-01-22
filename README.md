@@ -1,73 +1,120 @@
-# Welcome to your Lovable project
+# Lunela Style - Estilo que Empodera
 
-## Project info
+Aplicación web moderna para la tienda de moda **Lunela Style**, especializada en blusas, bodys y corsets exclusivos para dama y caballero. Prendas únicas hechas sobre pedido con los mejores materiales.
 
-**URL**: https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID
+## 🎨 Sobre el Proyecto
 
-## How can I edit this code?
+Lunela Style es una plataforma de e-commerce que presenta una colección exclusiva de prendas de vestir diseñadas para realzar un estilo único. La aplicación incluye:
 
-There are several ways of editing your application.
+- **Catálogo de productos** con filtros por categoría
+- **Sección de información** sobre la marca y productos
+- **Formulario de contacto** para consultas y pedidos
+- **Diseño responsive** optimizado para todos los dispositivos
 
-**Use Lovable**
+## 🚀 Tecnologías Utilizadas
 
-Simply visit the [Lovable Project](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and start prompting.
+Este proyecto está construido con:
 
-Changes made via Lovable will be committed automatically to this repo.
+- **Vite** - Build tool y dev server
+- **TypeScript** - Tipado estático
+- **React** - Biblioteca de UI
+- **React Router** - Enrutamiento
+- **shadcn-ui** - Componentes UI modernos
+- **Tailwind CSS** - Framework de estilos
+- **Framer Motion** - Animaciones fluidas
+- **React Helmet Async** - Gestión de meta tags
 
-**Use your preferred IDE**
+## 📋 Requisitos Previos
 
-If you want to work locally using your own IDE, you can clone this repo and push changes. Pushed changes will also be reflected in Lovable.
+- Node.js (versión 18 o superior)
+- npm o yarn
 
-The only requirement is having Node.js & npm installed - [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating)
+## 🔧 Instalación
 
-Follow these steps:
+1. Clona el repositorio:
+```bash
+git clone git@github.com:JordyCaro/lunela-style.git
+cd lunela-style
+```
 
-```sh
-# Step 1: Clone the repository using the project's Git URL.
-git clone <YOUR_GIT_URL>
+2. Instala las dependencias:
+```bash
+npm install
+```
 
-# Step 2: Navigate to the project directory.
-cd <YOUR_PROJECT_NAME>
-
-# Step 3: Install the necessary dependencies.
-npm i
-
-# Step 4: Start the development server with auto-reloading and an instant preview.
+3. Inicia el servidor de desarrollo:
+```bash
 npm run dev
 ```
 
-**Edit a file directly in GitHub**
+4. Abre tu navegador en `http://localhost:8080`
 
-- Navigate to the desired file(s).
-- Click the "Edit" button (pencil icon) at the top right of the file view.
-- Make your changes and commit the changes.
+## 📜 Scripts Disponibles
 
-**Use GitHub Codespaces**
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Construye la aplicación para producción
+- `npm run build:dev` - Construye en modo desarrollo
+- `npm run preview` - Previsualiza la build de producción
+- `npm run lint` - Ejecuta el linter
 
-- Navigate to the main page of your repository.
-- Click on the "Code" button (green button) near the top right.
-- Select the "Codespaces" tab.
-- Click on "New codespace" to launch a new Codespace environment.
-- Edit files directly within the Codespace and commit and push your changes once you're done.
+## 📁 Estructura del Proyecto
 
-## What technologies are used for this project?
+```
+lunela-style/
+├── public/          # Archivos estáticos
+├── src/
+│   ├── assets/     # Imágenes y recursos
+│   ├── components/ # Componentes React
+│   │   └── ui/     # Componentes UI de shadcn
+│   ├── hooks/      # Custom hooks
+│   ├── lib/        # Utilidades
+│   ├── pages/      # Páginas de la aplicación
+│   └── main.tsx    # Punto de entrada
+├── index.html
+└── package.json
+```
 
-This project is built with:
+## 🎯 Características Principales
 
-- Vite
-- TypeScript
-- React
-- shadcn-ui
-- Tailwind CSS
+- ✨ Interfaz moderna y elegante
+- 📱 Diseño completamente responsive
+- 🎨 Animaciones suaves con Framer Motion
+- 🔍 Catálogo con filtros por categoría
+- 📧 Formulario de contacto funcional
+- ♿ Accesibilidad (ARIA labels)
+- 🚀 Optimizado para rendimiento
 
-## How can I deploy this project?
+## 📝 Configuración de Git
 
-Simply open [Lovable](https://lovable.dev/projects/REPLACE_WITH_PROJECT_ID) and click on Share -> Publish.
+Este proyecto utiliza configuración **LOCAL** de Git que solo afecta a este repositorio:
 
-## Can I connect a custom domain to my Lovable project?
+- **Usuario:** JordyCaro
+- **Email:** jhordan_caro@hotmail.com
+- **Remote:** git@github.com:JordyCaro/lunela-style.git
 
-Yes, you can!
+Ver más detalles en [CONFIGURACION-GIT.md](./CONFIGURACION-GIT.md)
 
-To connect a domain, navigate to Project > Settings > Domains and click Connect Domain.
+## 🚢 Despliegue
 
-Read more here: [Setting up a custom domain](https://docs.lovable.dev/features/custom-domain#custom-domain)
+Para desplegar la aplicación:
+
+1. Construye la aplicación:
+```bash
+npm run build
+```
+
+2. Los archivos estáticos estarán en la carpeta `dist/`
+
+3. Puedes desplegar en cualquier servicio de hosting estático como:
+   - Vercel
+   - Netlify
+   - GitHub Pages
+   - AWS S3 + CloudFront
+
+## 👤 Autor
+
+**Leonela Caro** - Diseñadora y creadora de Lunela Style
+
+## 📄 Licencia
+
+Este proyecto es privado y propiedad de Lunela Style.
