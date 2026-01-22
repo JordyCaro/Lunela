@@ -1,7 +1,7 @@
 import { motion, AnimatePresence } from "framer-motion";
-import { useState } from "react";
-import { Menu, X, Home, Phone, ShoppingBag, Instagram } from "lucide-react";
-import lunelaLogo from "@/assets/lunela-logo.jpg";
+import { useState, useEffect } from "react";
+import { Menu, X, Home, Phone, ShoppingBag, Instagram, Sparkles, MessageCircle } from "lucide-react";
+import lunelaLogo from "@/assets/lunela-logo.png";
 
 interface SidebarProps {
   activeCategory: string;
@@ -10,7 +10,7 @@ interface SidebarProps {
 }
 
 const categories = [
-  { id: "all", label: "Todo" },
+  { id: "all", label: "Todo", icon: Sparkles },
   { id: "camisetas", label: "Camisetas Dama" },
   { id: "bodys", label: "Bodys" },
   { id: "corsets", label: "Corsets" },
@@ -20,19 +20,66 @@ const categories = [
 const Sidebar = ({ activeCategory, onCategoryChange, onSectionClick }: SidebarProps) => {
   const [isOpen, setIsOpen] = useState(false);
 
+  // Close sidebar on escape key
+  useEffect(() => {
+    const handleEscape = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && isOpen) {
+        setIsOpen(false);
+      }
+    };
+    document.addEventListener("keydown", handleEscape);
+    return () => document.removeEventListener("keydown", handleEscape);
+  }, [isOpen]);
+
+  // Prevent body scroll when sidebar is open on mobile
+  useEffect(() => {
+    if (isOpen) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "unset";
+    }
+    return () => {
+      document.body.style.overflow = "unset";
+    };
+  }, [isOpen]);
+
   const sidebarVariants = {
-    closed: { x: "-100%", transition: { type: "spring" as const, stiffness: 300, damping: 30 } },
-    open: { x: 0, transition: { type: "spring" as const, stiffness: 300, damping: 30 } }
+    closed: { 
+      x: "-100%", 
+      transition: { 
+        type: "spring" as const, 
+        stiffness: 300, 
+        damping: 30,
+        duration: 0.4
+      } 
+    },
+    open: { 
+      x: 0, 
+      transition: { 
+        type: "spring" as const, 
+        stiffness: 300, 
+        damping: 30,
+        duration: 0.4
+      } 
+    }
   };
+
+  const navItems = [
+    { id: "inicio", icon: Home, label: "Inicio" },
+    { id: "catalogo", icon: ShoppingBag, label: "Catálogo" },
+    { id: "contacto", icon: Phone, label: "Contacto" },
+  ];
 
   return (
     <>
-      {/* Toggle Button - Always visible */}
+      {/* Enhanced Toggle Button */}
       <motion.button
-        className="fixed top-4 left-4 z-50 p-3 rounded-full bg-sidebar/90 backdrop-blur-lg border border-sidebar-border shadow-lg"
+        className="fixed top-4 left-4 z-50 p-3 rounded-full bg-gradient-to-br from-[#16222f] to-[#0d151d] backdrop-blur-lg border-2 border-primary/30 shadow-xl hover:shadow-2xl transition-all"
         onClick={() => setIsOpen(!isOpen)}
         whileTap={{ scale: 0.95 }}
-        whileHover={{ scale: 1.05 }}
+        whileHover={{ scale: 1.05, rotate: 5 }}
+        aria-label={isOpen ? "Cerrar menú" : "Abrir menú"}
+        aria-expanded={isOpen}
       >
         <AnimatePresence mode="wait">
           {isOpen ? (
@@ -59,24 +106,25 @@ const Sidebar = ({ activeCategory, onCategoryChange, onSectionClick }: SidebarPr
         </AnimatePresence>
       </motion.button>
 
-      {/* Overlay */}
+      {/* Enhanced Overlay */}
       <AnimatePresence>
         {isOpen && (
           <motion.div
-            className="fixed inset-0 bg-black/40 backdrop-blur-sm z-40"
+            className="fixed inset-0 bg-black/60 backdrop-blur-sm z-40 lg:bg-black/50"
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
             onClick={() => setIsOpen(false)}
+            transition={{ duration: 0.3 }}
           />
         )}
       </AnimatePresence>
 
-      {/* Sidebar - Animated for both mobile and desktop */}
+      {/* Enhanced Sidebar with same colors */}
       <AnimatePresence>
         {isOpen && (
           <motion.aside
-            className="fixed left-0 top-0 h-full w-64 bg-sidebar border-r border-sidebar-border z-40 flex flex-col"
+            className="fixed left-0 top-0 h-full w-64 md:w-72 bg-gradient-to-b from-[#16222f] via-[#0d151d] to-[#070a10] border-r border-white/10 z-40 flex flex-col shadow-2xl"
             variants={sidebarVariants}
             initial="closed"
             animate="open"
@@ -87,6 +135,7 @@ const Sidebar = ({ activeCategory, onCategoryChange, onSectionClick }: SidebarPr
               onCategoryChange={onCategoryChange}
               onSectionClick={onSectionClick}
               setIsOpen={setIsOpen}
+              navItems={navItems}
             />
           </motion.aside>
         )}
@@ -100,101 +149,177 @@ interface SidebarContentProps {
   onCategoryChange: (category: string) => void;
   onSectionClick: (section: string) => void;
   setIsOpen: (open: boolean) => void;
+  navItems: Array<{ id: string; icon: any; label: string }>;
 }
 
-const SidebarContent = ({ activeCategory, onCategoryChange, onSectionClick, setIsOpen }: SidebarContentProps) => {
+const SidebarContent = ({ 
+  activeCategory, 
+  onCategoryChange, 
+  onSectionClick, 
+  setIsOpen,
+  navItems 
+}: SidebarContentProps) => {
   return (
-    <div className="p-6 flex-1 flex flex-col">
-      {/* Logo Area */}
-      <div className="mb-8 mt-4 flex flex-col items-center">
-        <img 
+    <div className="p-6 flex-1 flex flex-col overflow-y-auto">
+      {/* Enhanced Logo Area with same logo */}
+      <motion.div 
+        className="mb-6 mt-4 flex flex-col items-center"
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.1 }}
+      >
+        <motion.img 
           src={lunelaLogo} 
           alt="Lunela Style" 
-          className="w-32 h-auto rounded-xl shadow-md mb-2"
+          className="w-28 md:w-32 h-auto drop-shadow-2xl mb-2"
+          whileHover={{ scale: 1.05, rotate: 2 }}
+          transition={{ type: "spring", stiffness: 300 }}
+          style={{ filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))' }}
         />
-        <p className="text-[10px] text-sidebar-foreground/80 mt-1 italic font-bold">By Leonela Caro</p>
-      </div>
+        <motion.p 
+          className="text-[10px] text-white/80 mt-1 italic font-bold"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.2 }}
+        >
+          By Leonela Caro
+        </motion.p>
+      </motion.div>
 
-      {/* Navigation */}
-      <nav className="space-y-2 mb-8">
-        {[
-          { id: "inicio", icon: Home, label: "Inicio" },
-          { id: "catalogo", icon: ShoppingBag, label: "Catálogo" },
-          { id: "contacto", icon: Phone, label: "Contacto" },
-        ].map((item) => (
+      {/* Enhanced Navigation */}
+      <nav className="space-y-2 mb-6">
+        {navItems.map((item, index) => (
           <motion.button
             key={item.id}
-            onClick={() => { onSectionClick(item.id); setIsOpen(false); }}
-            className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm text-sidebar-foreground/80 hover:text-primary hover:bg-sidebar-accent transition-all duration-200"
-            whileHover={{ x: 4 }}
+            onClick={() => { 
+              onSectionClick(item.id); 
+              setIsOpen(false); 
+            }}
+            className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm text-white/80 hover:text-primary hover:bg-primary/10 transition-all duration-200 relative group border border-transparent hover:border-primary/20"
+            initial={{ opacity: 0, x: -20 }}
+            animate={{ opacity: 1, x: 0 }}
+            transition={{ delay: 0.2 + index * 0.1 }}
+            whileHover={{ x: 4, scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <item.icon className="w-4 h-4" />
-            {item.label}
+            <item.icon className="w-4 h-4 group-hover:scale-110 transition-transform" />
+            <span className="font-medium">{item.label}</span>
+            <motion.div
+              className="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full opacity-0 group-hover:opacity-100"
+              layoutId="nav-indicator"
+            />
           </motion.button>
         ))}
       </nav>
 
-      {/* Categories */}
-      <div className="mb-8">
-        <h3 className="text-xs uppercase tracking-wider text-sidebar-foreground/50 mb-4 px-4">
+      {/* Enhanced Categories */}
+      <div className="mb-6">
+        <motion.h3 
+          className="text-xs uppercase tracking-wider text-white/50 mb-3 px-4 flex items-center gap-2"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ delay: 0.4 }}
+        >
+          <Sparkles className="w-3 h-3 text-primary" />
           Categorías
-        </h3>
+        </motion.h3>
         <div className="space-y-1">
-          {categories.map((cat) => (
-            <motion.button
-              key={cat.id}
-              onClick={() => { onCategoryChange(cat.id); onSectionClick("catalogo"); setIsOpen(false); }}
-              className={`w-full px-4 py-2.5 rounded-lg text-sm text-left transition-all duration-200
-                ${activeCategory === cat.id 
-                  ? "bg-primary/20 text-primary border-l-2 border-primary" 
-                  : "text-sidebar-foreground/70 hover:text-primary hover:bg-sidebar-accent"
-                }`}
-              whileHover={{ x: 4 }}
-              whileTap={{ scale: 0.98 }}
-            >
-              {cat.label}
-            </motion.button>
-          ))}
+          {categories.map((cat, index) => {
+            const Icon = cat.icon || Sparkles;
+            const isActive = activeCategory === cat.id;
+            
+            return (
+              <motion.button
+                key={cat.id}
+                onClick={() => { 
+                  onCategoryChange(cat.id); 
+                  onSectionClick("catalogo"); 
+                  setIsOpen(false); 
+                }}
+                className={`w-full px-4 py-2.5 rounded-lg text-sm text-left transition-all duration-200 relative group flex items-center gap-2 border
+                  ${isActive 
+                    ? "bg-primary/20 text-primary border-primary/40 shadow-sm" 
+                    : "text-white/70 hover:text-primary hover:bg-primary/10 border-transparent hover:border-primary/20"
+                  }`}
+                initial={{ opacity: 0, x: -20 }}
+                animate={{ opacity: 1, x: 0 }}
+                transition={{ delay: 0.5 + index * 0.05 }}
+                whileHover={{ x: 4, scale: 1.02 }}
+                whileTap={{ scale: 0.98 }}
+              >
+                {isActive && (
+                  <motion.div
+                    className="absolute left-0 top-0 bottom-0 w-1 bg-primary rounded-r-full"
+                    layoutId="category-indicator"
+                    transition={{ type: "spring", stiffness: 300, damping: 30 }}
+                  />
+                )}
+                <Icon className={`w-4 h-4 ${isActive ? 'text-primary' : 'text-white/50 group-hover:text-primary'}`} />
+                <span className="font-medium">{cat.label}</span>
+                {isActive && (
+                  <motion.span
+                    className="ml-auto w-2 h-2 rounded-full bg-primary"
+                    initial={{ scale: 0 }}
+                    animate={{ scale: 1 }}
+                    transition={{ type: "spring", stiffness: 500 }}
+                  />
+                )}
+              </motion.button>
+            );
+          })}
         </div>
       </div>
 
-      {/* Social Links */}
-      <div className="mt-auto">
-        <h3 className="text-xs uppercase tracking-wider text-sidebar-foreground/50 mb-4 px-4">
+      {/* Enhanced Social Links */}
+      <motion.div 
+        className="mt-auto"
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ delay: 0.7 }}
+      >
+        <h3 className="text-xs uppercase tracking-wider text-white/50 mb-3 px-4 flex items-center gap-2">
+          <Sparkles className="w-3 h-3 text-primary" />
           Síguenos
         </h3>
-        <div className="flex gap-3 px-4">
-          <a
-            href="https://instagram.com/lunelastyle"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full bg-sidebar-accent/50 hover:bg-primary/20 hover:text-primary transition-colors"
-          >
-            <Instagram className="w-4 h-4" />
-          </a>
-          <a
-            href="https://tiktok.com/@lunelastyle"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full bg-sidebar-accent/50 hover:bg-secondary/20 hover:text-secondary transition-colors"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M19.59 6.69a4.83 4.83 0 01-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 01-5.2 1.74 2.89 2.89 0 012.31-4.64 2.93 2.93 0 01.88.13V9.4a6.84 6.84 0 00-1-.05A6.33 6.33 0 005 20.1a6.34 6.34 0 0010.86-4.43v-7a8.16 8.16 0 004.77 1.52v-3.4a4.85 4.85 0 01-1-.1z"/>
-            </svg>
-          </a>
-          <a
-            href="https://facebook.com/lunelastyle"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="p-2 rounded-full bg-sidebar-accent/50 hover:bg-accent/20 hover:text-accent transition-colors"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" fill="currentColor">
-              <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
-            </svg>
-          </a>
+        <div className="flex gap-2 px-4">
+          {[
+            { 
+              href: "https://instagram.com/lunelastyle", 
+              icon: Instagram, 
+              color: "primary",
+              label: "Instagram"
+            },
+            { 
+              href: "https://wa.me/573001234567", 
+              icon: MessageCircle, 
+              color: "secondary",
+              label: "WhatsApp"
+            },
+          ].map((social, index) => {
+            const Icon = social.icon;
+            return (
+              <motion.a
+                key={social.label}
+                href={social.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`p-2.5 rounded-full transition-colors border ${
+                  social.color === 'primary' ? 'bg-primary/10 hover:bg-primary/20 text-primary border-primary/20' :
+                  'bg-secondary/10 hover:bg-secondary/20 text-secondary border-secondary/20'
+                }`}
+                whileHover={{ scale: 1.1, y: -2, rotate: 5 }}
+                whileTap={{ scale: 0.9 }}
+                initial={{ opacity: 0, scale: 0 }}
+                animate={{ opacity: 1, scale: 1 }}
+                transition={{ delay: 0.8 + index * 0.1, type: "spring" }}
+                aria-label={social.label}
+              >
+                <Icon className="w-4 h-4" />
+              </motion.a>
+            );
+          })}
         </div>
-      </div>
+      </motion.div>
     </div>
   );
 };
