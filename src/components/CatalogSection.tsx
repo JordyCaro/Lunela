@@ -1,34 +1,16 @@
 import { motion, AnimatePresence } from "framer-motion";
+import { useState, useEffect } from "react";
 import ProductCard from "./ProductCard";
-import { Sparkles, ShoppingBag } from "lucide-react";
+import { Sparkles, ShoppingBag, ChevronLeft, ChevronRight } from "lucide-react";
+import productsData from "../data/products.json";
 
 interface CatalogSectionProps {
   activeCategory: string;
   onCategoryChange: (category: string) => void;
 }
 
-// Sample products data
-const products = [
-  // Camisetas Dama
-  { id: 1, name: "Camiseta Luna Creciente", material: "Algodón 100%", category: "camisetas", image: "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=600&h=800&fit=crop" },
-  { id: 2, name: "Camiseta Estrella Pastel", material: "Algodón Premium", category: "camisetas", image: "https://images.unsplash.com/photo-1503342217505-b0a15ec3261c?w=600&h=800&fit=crop" },
-  { id: 3, name: "Camiseta Aurora", material: "Jersey Suave", category: "camisetas", image: "https://images.unsplash.com/photo-1554568218-0f1715e72254?w=600&h=800&fit=crop" },
-  
-  // Bodys
-  { id: 4, name: "Body Celestial", material: "Licra Premium", category: "bodys", image: "https://images.unsplash.com/photo-1617331721458-bd3bd3f9c7f8?w=600&h=800&fit=crop" },
-  { id: 5, name: "Body Elegance", material: "Nylon Stretch", category: "bodys", image: "https://images.unsplash.com/photo-1591369822096-ffd140ec948f?w=600&h=800&fit=crop" },
-  { id: 6, name: "Body Nocturno", material: "Microfibra", category: "bodys", image: "https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&h=800&fit=crop" },
-  
-  // Corsets
-  { id: 7, name: "Corset Victorian Dream", material: "Satín con ballenas", category: "corsets", image: "https://images.unsplash.com/photo-1558171813-4c088753af8f?w=600&h=800&fit=crop" },
-  { id: 8, name: "Corset Moonlight", material: "Brocado Premium", category: "corsets", image: "https://images.unsplash.com/photo-1595777457583-95e059d581b8?w=600&h=800&fit=crop" },
-  { id: 9, name: "Corset Empoderada", material: "Malla con estructura", category: "corsets", image: "https://images.unsplash.com/photo-1539008835657-9e8e9680c956?w=600&h=800&fit=crop" },
-  
-  // Camisetas Hombre
-  { id: 10, name: "Camiseta Urban Night", material: "Algodón 100%", category: "hombre", image: "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=600&h=800&fit=crop" },
-  { id: 11, name: "Camiseta Cosmos", material: "Algodón Pima", category: "hombre", image: "https://images.unsplash.com/photo-1583743814966-8936f5b7be1a?w=600&h=800&fit=crop" },
-  { id: 12, name: "Camiseta Eclipse", material: "Jersey Premium", category: "hombre", image: "https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=600&h=800&fit=crop" },
-];
+// Products data imported from JSON
+const products = productsData;
 
 const categoryTitles: Record<string, string> = {
   all: "Toda la Colección",
@@ -79,9 +61,30 @@ const itemVariants = {
 };
 
 const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProps) => {
-  const filteredProducts = activeCategory === "all" 
-    ? products 
+  const [currentPage, setCurrentPage] = useState(1);
+  const itemsPerPage = 12;
+
+  const filteredProducts = activeCategory === "all"
+    ? products
     : products.filter(p => p.category === activeCategory);
+
+  // Reset page when category changes
+  useEffect(() => {
+    setCurrentPage(1);
+  }, [activeCategory]);
+
+  const totalPages = Math.ceil(filteredProducts.length / itemsPerPage);
+  const startIndex = (currentPage - 1) * itemsPerPage;
+  const currentProducts = filteredProducts.slice(startIndex, startIndex + itemsPerPage);
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+    // Scroll to top of catalog section
+    const catalogSection = document.getElementById('catalogo');
+    if (catalogSection) {
+      catalogSection.scrollIntoView({ behavior: 'smooth' });
+    }
+  };
 
   return (
     <section className="py-20 md:py-28 px-4 section-bg-2 relative overflow-hidden" id="catalogo">
@@ -89,7 +92,7 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
       <div className="absolute inset-0 pointer-events-none overflow-hidden">
         <motion.div
           className="absolute top-1/4 right-1/4 w-96 h-96 rounded-full bg-primary/5 blur-3xl"
-          animate={{ 
+          animate={{
             scale: [1, 1.2, 1],
             opacity: [0.3, 0.5, 0.3],
             x: [0, 30, 0],
@@ -99,7 +102,7 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
         />
         <motion.div
           className="absolute bottom-1/4 left-1/4 w-80 h-80 rounded-full bg-secondary/5 blur-3xl"
-          animate={{ 
+          animate={{
             scale: [1, 1.1, 1],
             opacity: [0.2, 0.4, 0.2],
             x: [0, -20, 0],
@@ -118,7 +121,7 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.span 
+          <motion.span
             className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4 block flex items-center justify-center gap-2"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -128,8 +131,8 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
             Catálogo
             <Sparkles className="w-3 h-3" />
           </motion.span>
-          <motion.h2 
-            className="font-display text-3xl md:text-5xl lg:text-6xl text-gradient-lunela mb-4" 
+          <motion.h2
+            className="font-display text-3xl md:text-5xl lg:text-6xl text-gradient-lunela mb-4"
             style={{ textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000' }}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -137,16 +140,16 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
           >
             {categoryTitles[activeCategory]}
           </motion.h2>
-          <motion.p 
+          <motion.p
             className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base mb-6"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            Cada prenda es confeccionada con amor y dedicación. 
+            Cada prenda es confeccionada con amor y dedicación.
             Todos los productos son sobre pedido para garantizar la mejor calidad.
           </motion.p>
-          
+
           {/* Category Filter Buttons */}
           <motion.div
             className="flex flex-wrap items-center justify-center gap-3 md:gap-4 mb-6"
@@ -157,16 +160,15 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
             {categories.map((category, index) => {
               const Icon = category.icon;
               const isActive = activeCategory === category.id;
-              
+
               return (
                 <motion.button
                   key={category.id}
                   onClick={() => onCategoryChange(category.id)}
-                  className={`group relative px-4 md:px-6 py-2.5 md:py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 border-2 ${
-                    isActive
-                      ? "bg-gradient-to-r from-primary via-accent to-secondary text-white border-transparent shadow-lg"
-                      : "bg-background/50 backdrop-blur-sm text-foreground border-primary/30 hover:border-primary/60 hover:bg-primary/10"
-                  }`}
+                  className={`group relative px-4 md:px-6 py-2.5 md:py-3 rounded-full text-sm md:text-base font-medium transition-all duration-300 flex items-center gap-2 border-2 ${isActive
+                    ? "bg-gradient-to-r from-primary via-accent to-secondary text-white border-transparent shadow-lg"
+                    : "bg-background/50 backdrop-blur-sm text-foreground border-primary/30 hover:border-primary/60 hover:bg-primary/10"
+                    }`}
                   whileHover={{ scale: 1.05, y: -2 }}
                   whileTap={{ scale: 0.98 }}
                   initial={{ opacity: 0, scale: 0.9 }}
@@ -186,7 +188,7 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
               );
             })}
           </motion.div>
-          
+
           {/* Product count badge */}
           <motion.div
             className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-primary/10 border border-primary/20 text-sm text-foreground"
@@ -209,7 +211,7 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
             animate="visible"
             exit="exit"
           >
-            {filteredProducts.map((product, index) => (
+            {currentProducts.map((product, index) => (
               <motion.div
                 key={product.id}
                 variants={itemVariants}
@@ -225,6 +227,48 @@ const CatalogSection = ({ activeCategory, onCategoryChange }: CatalogSectionProp
             ))}
           </motion.div>
         </AnimatePresence>
+
+        {/* Pagination Controls */}
+        {totalPages > 1 && (
+          <motion.div
+            className="mt-16 flex justify-center items-center gap-4"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+          >
+            <motion.button
+              onClick={() => handlePageChange(Math.max(1, currentPage - 1))}
+              disabled={currentPage === 1}
+              className={`p-2 rounded-full border transition-colors ${currentPage === 1
+                ? "border-muted text-muted-foreground cursor-not-allowed opacity-50"
+                : "border-primary/30 text-primary hover:bg-primary/10 hover:border-primary"
+                }`}
+              whileHover={currentPage !== 1 ? { scale: 1.1 } : {}}
+              whileTap={currentPage !== 1 ? { scale: 0.95 } : {}}
+            >
+              <ChevronLeft className="w-6 h-6" />
+            </motion.button>
+
+            <div className="flex items-center gap-2">
+              <span className="text-sm font-medium text-foreground">
+                Página {currentPage} de {totalPages}
+              </span>
+            </div>
+
+            <motion.button
+              onClick={() => handlePageChange(Math.min(totalPages, currentPage + 1))}
+              disabled={currentPage === totalPages}
+              className={`p-2 rounded-full border transition-colors ${currentPage === totalPages
+                ? "border-muted text-muted-foreground cursor-not-allowed opacity-50"
+                : "border-primary/30 text-primary hover:bg-primary/10 hover:border-primary"
+                }`}
+              whileHover={currentPage !== totalPages ? { scale: 1.1 } : {}}
+              whileTap={currentPage !== totalPages ? { scale: 0.95 } : {}}
+            >
+              <ChevronRight className="w-6 h-6" />
+            </motion.button>
+          </motion.div>
+        )}
 
         {/* Enhanced Empty State */}
         {filteredProducts.length === 0 && (

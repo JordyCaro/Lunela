@@ -1,7 +1,8 @@
 import { motion, AnimatePresence } from "framer-motion";
 import { useState, useEffect } from "react";
-import { Menu, X, Home, Phone, ShoppingBag, Instagram, Sparkles, MessageCircle } from "lucide-react";
+import { Menu, X, Home, Phone, ShoppingBag, Instagram, Sparkles } from "lucide-react";
 import lunelaLogo from "@/assets/lunela-logo.png";
+import whatsappLogo from "@/assets/logo-whats.png";
 
 interface SidebarProps {
   activeCategory: string;
@@ -44,23 +45,23 @@ const Sidebar = ({ activeCategory, onCategoryChange, onSectionClick }: SidebarPr
   }, [isOpen]);
 
   const sidebarVariants = {
-    closed: { 
-      x: "-100%", 
-      transition: { 
-        type: "spring" as const, 
-        stiffness: 300, 
+    closed: {
+      x: "-100%",
+      transition: {
+        type: "spring" as const,
+        stiffness: 300,
         damping: 30,
         duration: 0.4
-      } 
+      }
     },
-    open: { 
-      x: 0, 
-      transition: { 
-        type: "spring" as const, 
-        stiffness: 300, 
+    open: {
+      x: 0,
+      transition: {
+        type: "spring" as const,
+        stiffness: 300,
         damping: 30,
         duration: 0.4
-      } 
+      }
     }
   };
 
@@ -130,7 +131,7 @@ const Sidebar = ({ activeCategory, onCategoryChange, onSectionClick }: SidebarPr
             animate="open"
             exit="closed"
           >
-            <SidebarContent 
+            <SidebarContent
               activeCategory={activeCategory}
               onCategoryChange={onCategoryChange}
               onSectionClick={onSectionClick}
@@ -152,31 +153,31 @@ interface SidebarContentProps {
   navItems: Array<{ id: string; icon: any; label: string }>;
 }
 
-const SidebarContent = ({ 
-  activeCategory, 
-  onCategoryChange, 
-  onSectionClick, 
+const SidebarContent = ({
+  activeCategory,
+  onCategoryChange,
+  onSectionClick,
   setIsOpen,
-  navItems 
+  navItems
 }: SidebarContentProps) => {
   return (
     <div className="p-6 flex-1 flex flex-col overflow-y-auto">
       {/* Enhanced Logo Area with same logo */}
-      <motion.div 
+      <motion.div
         className="mb-6 mt-4 flex flex-col items-center"
         initial={{ opacity: 0, y: -20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ delay: 0.1 }}
       >
-        <motion.img 
-          src={lunelaLogo} 
-          alt="Lunela Style" 
+        <motion.img
+          src={lunelaLogo}
+          alt="Lunela Style"
           className="w-28 md:w-32 h-auto drop-shadow-2xl mb-2"
           whileHover={{ scale: 1.05, rotate: 2 }}
           transition={{ type: "spring", stiffness: 300 }}
           style={{ filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))' }}
         />
-        <motion.p 
+        <motion.p
           className="text-[10px] text-white/80 mt-1 italic font-bold"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -191,9 +192,9 @@ const SidebarContent = ({
         {navItems.map((item, index) => (
           <motion.button
             key={item.id}
-            onClick={() => { 
-              onSectionClick(item.id); 
-              setIsOpen(false); 
+            onClick={() => {
+              onSectionClick(item.id);
+              setIsOpen(false);
             }}
             className="flex items-center gap-3 w-full px-4 py-3 rounded-lg text-sm text-white/80 hover:text-primary hover:bg-primary/10 transition-all duration-200 relative group border border-transparent hover:border-primary/20"
             initial={{ opacity: 0, x: -20 }}
@@ -214,7 +215,7 @@ const SidebarContent = ({
 
       {/* Enhanced Categories */}
       <div className="mb-6">
-        <motion.h3 
+        <motion.h3
           className="text-xs uppercase tracking-wider text-white/50 mb-3 px-4 flex items-center gap-2"
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
@@ -227,18 +228,18 @@ const SidebarContent = ({
           {categories.map((cat, index) => {
             const Icon = cat.icon || Sparkles;
             const isActive = activeCategory === cat.id;
-            
+
             return (
               <motion.button
                 key={cat.id}
-                onClick={() => { 
-                  onCategoryChange(cat.id); 
-                  onSectionClick("catalogo"); 
-                  setIsOpen(false); 
+                onClick={() => {
+                  onCategoryChange(cat.id);
+                  onSectionClick("catalogo");
+                  setIsOpen(false);
                 }}
                 className={`w-full px-4 py-2.5 rounded-lg text-sm text-left transition-all duration-200 relative group flex items-center gap-2 border
-                  ${isActive 
-                    ? "bg-primary/20 text-primary border-primary/40 shadow-sm" 
+                  ${isActive
+                    ? "bg-primary/20 text-primary border-primary/40 shadow-sm"
                     : "text-white/70 hover:text-primary hover:bg-primary/10 border-transparent hover:border-primary/20"
                   }`}
                 initial={{ opacity: 0, x: -20 }}
@@ -271,7 +272,7 @@ const SidebarContent = ({
       </div>
 
       {/* Enhanced Social Links */}
-      <motion.div 
+      <motion.div
         className="mt-auto"
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -283,15 +284,17 @@ const SidebarContent = ({
         </h3>
         <div className="flex gap-2 px-4">
           {[
-            { 
-              href: "https://instagram.com/lunelastyle", 
-              icon: Instagram, 
+            {
+              href: "https://instagram.com/lunelastyle",
+              icon: Instagram,
               color: "primary",
               label: "Instagram"
             },
-            { 
-              href: "https://wa.me/573001234567", 
-              icon: MessageCircle, 
+            {
+              href: "https://wa.me/573001234567",
+              href: "https://wa.me/573001234567",
+              icon: null, // Custom icon handling
+              image: whatsappLogo,
               color: "secondary",
               label: "WhatsApp"
             },
@@ -303,10 +306,9 @@ const SidebarContent = ({
                 href={social.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className={`p-2.5 rounded-full transition-colors border ${
-                  social.color === 'primary' ? 'bg-primary/10 hover:bg-primary/20 text-primary border-primary/20' :
+                className={`p-2.5 rounded-full transition-colors border ${social.color === 'primary' ? 'bg-primary/10 hover:bg-primary/20 text-primary border-primary/20' :
                   'bg-secondary/10 hover:bg-secondary/20 text-secondary border-secondary/20'
-                }`}
+                  }`}
                 whileHover={{ scale: 1.1, y: -2, rotate: 5 }}
                 whileTap={{ scale: 0.9 }}
                 initial={{ opacity: 0, scale: 0 }}
@@ -314,7 +316,11 @@ const SidebarContent = ({
                 transition={{ delay: 0.8 + index * 0.1, type: "spring" }}
                 aria-label={social.label}
               >
-                <Icon className="w-4 h-4" />
+                {Icon ? (
+                  <Icon className="w-4 h-4" />
+                ) : (
+                  <img src={social.image} alt={social.label} className="w-4 h-4 object-contain" />
+                )}
               </motion.a>
             );
           })}

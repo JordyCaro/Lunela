@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Heart, Eye } from "lucide-react";
+import { Eye } from "lucide-react";
 import { useState } from "react";
+import whatsappLogo from "@/assets/logo-whats.png";
 
 interface ProductCardProps {
   image: string;
@@ -10,9 +11,8 @@ interface ProductCardProps {
 }
 
 const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
-  const [isLiked, setIsLiked] = useState(false);
   const [imageLoaded, setImageLoaded] = useState(false);
-  
+
   const whatsappMessage = encodeURIComponent(
     `¡Hola! Me interesa el producto "${name}" de la categoría ${category}. ¿Podrían darme más información?`
   );
@@ -20,7 +20,7 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
 
   return (
     <motion.div
-      className="group relative glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300"
+      className="group relative glass-card rounded-2xl overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 h-full flex flex-col"
       initial={{ opacity: 0, y: 30 }}
       whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: "-50px" }}
@@ -41,17 +41,16 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
         <motion.img
           src={image}
           alt={name}
-          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${
-            imageLoaded ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={`w-full h-full object-cover transition-transform duration-700 group-hover:scale-110 ${imageLoaded ? 'opacity-100' : 'opacity-0'
+            }`}
           onLoad={() => setImageLoaded(true)}
           loading="lazy"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/80 via-background/20 to-transparent opacity-60 group-hover:opacity-40 transition-opacity" />
-        
-        {/* Enhanced Hover Overlay */}
+
+        {/* Enhanced Hover Overlay - Subtle */}
         <motion.div
-          className="absolute inset-0 bg-background/90 backdrop-blur-md flex flex-col items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300"
+          className="absolute inset-0 bg-black/20 flex flex-col items-center justify-center gap-4 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none group-hover:pointer-events-auto"
           initial={false}
         >
           <motion.a
@@ -63,23 +62,9 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
             whileTap={{ scale: 0.95 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            <MessageCircle className="w-4 h-4" />
+            <img src={whatsappLogo} alt="WhatsApp" className="w-5 h-5 object-contain" />
             Consultar por WhatsApp
           </motion.a>
-          
-          <motion.button
-            onClick={() => setIsLiked(!isLiked)}
-            className="p-3 rounded-full glass-card border border-primary/30 hover:border-primary/60 transition-colors"
-            whileHover={{ scale: 1.1 }}
-            whileTap={{ scale: 0.9 }}
-            transition={{ type: "spring", stiffness: 400, damping: 17 }}
-          >
-            <Heart 
-              className={`w-5 h-5 transition-colors ${
-                isLiked ? 'fill-primary text-primary' : 'text-foreground/60'
-              }`}
-            />
-          </motion.button>
         </motion.div>
 
         {/* Category Badge */}
@@ -102,16 +87,16 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
       </div>
 
       {/* Enhanced Info Section */}
-      <div className="p-5">
-        <motion.h3 
+      <div className="p-5 flex-grow flex flex-col justify-between">
+        <motion.h3
           className="font-display text-lg md:text-xl text-foreground mb-3 group-hover:text-primary transition-colors"
           layout
         >
           {name}
         </motion.h3>
-        
+
         <div className="space-y-2 text-xs md:text-sm text-muted-foreground">
-          <motion.div 
+          <motion.div
             className="flex items-center gap-2"
             whileHover={{ x: 4 }}
             transition={{ type: "spring", stiffness: 400 }}
@@ -119,7 +104,7 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
             <span className="w-2 h-2 rounded-full bg-primary/60 animate-pulse" />
             <span>Talla única</span>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex items-center gap-2"
             whileHover={{ x: 4 }}
             transition={{ type: "spring", stiffness: 400 }}
@@ -127,7 +112,7 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
             <span className="w-2 h-2 rounded-full bg-secondary/60 animate-pulse" style={{ animationDelay: '0.2s' }} />
             <span>Material: {material}</span>
           </motion.div>
-          <motion.div 
+          <motion.div
             className="flex items-center gap-2"
             whileHover={{ x: 4 }}
             transition={{ type: "spring", stiffness: 400 }}
@@ -146,7 +131,7 @@ const ProductCard = ({ image, name, material, category }: ProductCardProps) => {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
-          <MessageCircle className="w-4 h-4" />
+          <img src={whatsappLogo} alt="WhatsApp" className="w-5 h-5 object-contain" />
           Consultar por WhatsApp
         </motion.a>
       </div>

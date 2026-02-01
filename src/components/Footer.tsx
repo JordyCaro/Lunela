@@ -1,6 +1,7 @@
 import { motion } from "framer-motion";
 import lunelaLogo from "@/assets/lunela-logo.png";
-import { Heart, Instagram, Mail, Phone, MapPin, Sparkles, ShoppingBag, Info, MessageCircle } from "lucide-react";
+import whatsappLogo from "@/assets/logo-whats.png";
+import { Heart, Instagram, Mail, Phone, MapPin, Sparkles, ShoppingBag, Info } from "lucide-react";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -67,9 +68,9 @@ const Footer = () => {
               whileHover={{ scale: 1.05 }}
               transition={{ type: "spring", stiffness: 300 }}
             >
-              <img 
-                src={lunelaLogo} 
-                alt="Lunela Style" 
+              <img
+                src={lunelaLogo}
+                alt="Lunela Style"
                 className="w-24 md:w-32 h-auto drop-shadow-2xl mb-2"
                 style={{ filter: 'drop-shadow(0 10px 30px rgba(0,0,0,0.5))' }}
               />
@@ -80,7 +81,7 @@ const Footer = () => {
             <p className="text-xs text-white/90 leading-relaxed mb-4">
               Estilo que empodera. Prendas únicas diseñadas para realzar tu personalidad y hacerte sentir increíble.
             </p>
-            
+
             {/* Social Links */}
             <div className="flex gap-2">
               <motion.a
@@ -103,7 +104,7 @@ const Footer = () => {
                 whileTap={{ scale: 0.9 }}
                 aria-label="WhatsApp"
               >
-                <MessageCircle className="w-4 h-4" />
+                <img src={whatsappLogo} alt="WhatsApp" className="w-4 h-4 object-contain brightness-0 invert" />
               </motion.a>
             </div>
           </motion.div>
@@ -159,7 +160,7 @@ const Footer = () => {
             viewport={{ once: true }}
             transition={{ delay: 0.3 }}
           >
- 
+
           </motion.div>
 
           {/* Copyright and Developer */}

@@ -1,10 +1,12 @@
 import { motion } from "framer-motion";
-import { MessageCircle, Instagram, Mail, MapPin, Sparkles } from "lucide-react";
+import { Instagram, Mail, MapPin, Sparkles } from "lucide-react";
+import whatsappLogo from "@/assets/logo-whats.png";
 
 const ContactSection = () => {
   const contactMethods = [
     {
-      icon: MessageCircle,
+      icon: null,
+      image: whatsappLogo,
       title: "WhatsApp",
       description: "+57 300 123 4567",
       href: "https://wa.me/573001234567",
@@ -87,7 +89,7 @@ const ContactSection = () => {
           viewport={{ once: true, margin: "-100px" }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
         >
-          <motion.span 
+          <motion.span
             className="text-xs uppercase tracking-[0.3em] text-muted-foreground mb-4 block flex items-center justify-center gap-2"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
@@ -97,8 +99,8 @@ const ContactSection = () => {
             Contacto
             <Sparkles className="w-3 h-3" />
           </motion.span>
-          <motion.h2 
-            className="font-display text-3xl md:text-5xl lg:text-6xl text-gradient-lunela mb-4" 
+          <motion.h2
+            className="font-display text-3xl md:text-5xl lg:text-6xl text-gradient-lunela mb-4"
             style={{ textShadow: '-1px -1px 0 #000, 1px -1px 0 #000, -1px 1px 0 #000, 1px 1px 0 #000' }}
             initial={{ opacity: 0, scale: 0.9 }}
             whileInView={{ opacity: 1, scale: 1 }}
@@ -106,13 +108,13 @@ const ContactSection = () => {
           >
             Hablemos
           </motion.h2>
-          <motion.p 
+          <motion.p
             className="text-muted-foreground max-w-xl mx-auto text-sm md:text-base"
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             transition={{ delay: 0.3 }}
           >
-            ¿Te interesa alguna prenda? ¿Tienes preguntas? 
+            ¿Te interesa alguna prenda? ¿Tienes preguntas?
             Estamos aquí para ayudarte. Contáctanos por cualquiera de nuestros canales.
           </motion.p>
         </motion.div>
@@ -140,30 +142,33 @@ const ContactSection = () => {
               >
                 {/* Gradient background on hover */}
                 <motion.div
-                  className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300 ${
-                    method.gradient === 'from-primary to-accent' ? 'bg-gradient-to-br from-primary to-accent' :
-                    method.gradient === 'from-secondary to-primary' ? 'bg-gradient-to-br from-secondary to-primary' :
-                    method.gradient === 'from-accent to-secondary' ? 'bg-gradient-to-br from-accent to-secondary' :
-                    'bg-gradient-to-br from-primary to-secondary'
-                  }`}
+                  className={`absolute inset-0 opacity-0 group-hover:opacity-10 transition-opacity duration-300 ${method.gradient === 'from-primary to-accent' ? 'bg-gradient-to-br from-primary to-accent' :
+                      method.gradient === 'from-secondary to-primary' ? 'bg-gradient-to-br from-secondary to-primary' :
+                        method.gradient === 'from-accent to-secondary' ? 'bg-gradient-to-br from-accent to-secondary' :
+                          'bg-gradient-to-br from-primary to-secondary'
+                    }`}
                 />
-                
+
                 <motion.div
-                  className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 transition-colors relative z-10 ${
-                    method.color === 'primary' ? 'bg-primary/20 group-hover:bg-primary/30' :
-                    method.color === 'secondary' ? 'bg-secondary/20 group-hover:bg-secondary/30' :
-                    'bg-accent/20 group-hover:bg-accent/30'
-                  }`}
+                  className={`w-16 h-16 rounded-full flex items-center justify-center mb-4 transition-colors relative z-10 ${method.color === 'primary' ? 'bg-primary/20 group-hover:bg-primary/30' :
+                      method.color === 'secondary' ? 'bg-secondary/20 group-hover:bg-secondary/30' :
+                        'bg-accent/20 group-hover:bg-accent/30'
+                    }`}
                   whileHover={{ scale: 1.1, rotate: 5 }}
                   transition={{ type: "spring", stiffness: 300 }}
                 >
-                  <Icon className={`w-7 h-7 ${
-                    method.color === 'primary' ? 'text-primary' :
-                    method.color === 'secondary' ? 'text-secondary' :
-                    'text-accent'
-                  }`} />
+                  <div className={`w-7 h-7 flex items-center justify-center`}>
+                    {Icon ? (
+                      <Icon className={`w-full h-full ${method.color === 'primary' ? 'text-primary' :
+                          method.color === 'secondary' ? 'text-secondary' :
+                            'text-accent'
+                        }`} />
+                    ) : (
+                      <img src={method.image} alt={method.title} className="w-full h-full object-contain" />
+                    )}
+                  </div>
                 </motion.div>
-                
+
                 <h3 className="font-display text-lg text-foreground mb-2 relative z-10 group-hover:text-primary transition-colors">
                   {method.title}
                 </h3>
@@ -173,12 +178,11 @@ const ContactSection = () => {
 
                 {/* Hover indicator */}
                 <motion.div
-                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity ${
-                    method.gradient === 'from-primary to-accent' ? 'from-primary to-accent' :
-                    method.gradient === 'from-secondary to-primary' ? 'from-secondary to-primary' :
-                    method.gradient === 'from-accent to-secondary' ? 'from-accent to-secondary' :
-                    'from-primary to-secondary'
-                  }`}
+                  className={`absolute bottom-0 left-0 right-0 h-1 bg-gradient-to-r opacity-0 group-hover:opacity-100 transition-opacity ${method.gradient === 'from-primary to-accent' ? 'from-primary to-accent' :
+                      method.gradient === 'from-secondary to-primary' ? 'from-secondary to-primary' :
+                        method.gradient === 'from-accent to-secondary' ? 'from-accent to-secondary' :
+                          'from-primary to-secondary'
+                    }`}
                 />
               </motion.a>
             );
@@ -202,7 +206,7 @@ const ContactSection = () => {
             whileTap={{ scale: 0.98 }}
             transition={{ type: "spring", stiffness: 400, damping: 17 }}
           >
-            <MessageCircle className="w-5 h-5" />
+            <img src={whatsappLogo} alt="WhatsApp" className="w-6 h-6 object-contain" />
             Iniciar Conversación
           </motion.a>
         </motion.div>
